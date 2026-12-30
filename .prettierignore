@@ -1,0 +1,7 @@
+dist
+dist-single
+node_modules
+package-lock.json
+
+# WorkBuddy 的项目记忆目录，不属于游戏源码
+.workbuddy

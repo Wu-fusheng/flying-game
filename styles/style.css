@@ -1,0 +1,90 @@
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden; /* 游戏画面不该有滚动条 */
+  background: #000;
+
+  /* 把系统鼠标箭头藏起来，改用 CSS 画的小圆圈（准星） */
+  cursor: none;
+}
+
+#game {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+}
+
+/*
+ * 鼠标准星：一个小圆圈。
+ *
+ * 为什么用 CSS 元素而不是画在 canvas 上？
+ *   canvas 里的东西会被游戏画面覆盖，而 CSS 元素永远在最上层，
+ *   不会被任何绘制遮住 —— 这是"操作系统准星"的标准做法。
+ *
+ * 用 transform 移动而不是 left/top，是为了走 GPU 合成，滑动更跟手。
+ */
+#cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 22px;
+  height: 22px;
+  margin: -11px 0 0 -11px; /* 用负 margin 让圆心对准指针位置 */
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  pointer-events: none; /* 不参与鼠标事件，不影响游戏接收输入 */
+  will-change: transform;
+  z-index: 10;
+}
+
+/*
+ * 模式切换按钮组（教学关 / 正式关卡）。
+ *
+ * 为什么用 DOM 按钮而不是画在 canvas 上？
+ *   1. 交互可靠 —— DOM 自带 hover / focus / 点击态，不用自己写命中检测
+ *   2. 可访问 —— 键盘 Tab 能聚焦，屏幕阅读器能朗读
+ *   3. 不污染游戏逻辑 —— canvas 里不用管按钮
+ *
+ * 放在右上角，避开左下角的雷达与右下角的仪表。
+ */
+#mode-switch {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 20;
+  display: flex;
+  gap: 6px;
+  /* 容器本身不吃鼠标事件，只有点在按钮上才响应 */
+  pointer-events: none;
+}
+
+#mode-switch button {
+  pointer-events: auto;
+  font-family: inherit;
+  font-size: 12px;
+  padding: 6px 12px;
+  color: rgba(255, 255, 255, 0.7);
+  background: rgba(10, 18, 26, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    color 0.15s,
+    border-color 0.15s;
+}
+
+#mode-switch button:hover {
+  color: #fff;
+  background: rgba(20, 34, 50, 0.9);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+/* 当前所处的模式高亮 */
+#mode-switch button.active {
+  color: #0b1220;
+  background: #4fc3f7;
+  border-color: #4fc3f7;
+  font-weight: 600;
+}

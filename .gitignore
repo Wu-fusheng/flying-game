@@ -1,0 +1,38 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-single
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# WorkBuddy 项目数据（工具记忆，不属于游戏源码）
+.workbuddy
+
+# 临时验证截图
+.l6-victory.png
+.online.png
+.tut-*.png
+.online-*.png
+.single.png
+
+# WorkBuddy 应用标记文件（不应进公开仓库）
+*.genie
